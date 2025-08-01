@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Memories - Our Journey 📸</title>
+    <link rel="stylesheet" href="../assets/css/memory-lane.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating butterflies -->
+    <div class="butterflies-container">
+        <div class="butterfly butterfly-1">🦋</div>
+        <div class="butterfly butterfly-2">🦋</div>
+        <div class="butterfly butterfly-3">🦋</div>
+        <div class="butterfly butterfly-4">🦋</div>
+    </div>
+
+    <!-- Navigation -->
+<body>
+    <!-- Floating butterflies -->
+    <div class="butterflies-container">
+        <div class="butterfly butterfly-1">🦋</div>
+        <div class="butterfly butterfly-2">🦋</div>
+        <div class="butterfly butterfly-3">🦋</div>
+        <div class="butterfly butterfly-4">🦋</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <button onclick="goToPage('welcome.html')" class="nav-btn">🎂 Birthday Party</button>
+        <!-- <button onclick="goToPage('gallery.html')" class="nav-btn">🖼️ Photo Gallery</button> -->
+        <!-- <button onclick="goToPage('wishes.html')" class="nav-btn">⭐ Make a Wish</button> -->
+        <button onclick="goToPage('surprise-box.html')" class="nav-btn">🎁 Surprise Box</button>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1 class="page-title">Memory Lane</h1>
+            <p class="page-subtitle">Every moment with you is a treasure I hold close to my heart</p>
+        </header>
+
+        <!-- Memory timeline -->
+        <div class="timeline">
+            <!-- Memory 1 -->
+            <div class="timeline-item left" data-memory="1">
+                <div class="timeline-content">
+                    <div class="memory-photo">
+                        <div class="photo-frame">
+                            <div class="photo-placeholder">
+                                <div class="memory-icon">💕</div>
+                                <p>Our First Meeting</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="memory-text">
+                        <h3>The Day We Met</h3>
+                        <p>Do you remember our first meeting in 9th class? We were just two strangers who didn't know each other at all. Little did we know that this simple meeting would become the beginning of such a beautiful friendship. Sometimes the most precious things start in the most unexpected ways! 😊</p>
+                        <span class="memory-date">Building Our Story</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 2 -->
+            <div class="timeline-item right" data-memory="2">
+                <div class="timeline-content">
+                    <div class="memory-photo">
+                        <div class="photo-frame">
+                            <div class="photo-placeholder">
+                                <div class="memory-icon">📚</div>
+                                <p>Our First Real Conversation</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="memory-text">
+                        <h3>Our First Real Conversation</h3>
+                        <p>It all started with something so simple - a question about homework!</p>
+                        
+                        <span class="memory-date">Growing Closer</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 3 -->
+            <div class="timeline-item left" data-memory="3">
+                <div class="timeline-content">
+                    <div class="memory-photo">
+                        <div class="photo-frame">
+                            <div class="photo-placeholder">
+                                <div class="memory-icon">🌟</div>
+                                <p>Special Moments</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="memory-text">
+                        <h3>A Precious Moment</h3>
+                        <p>Every glance, every smile, every shared secret. These are the moments I cherish the most.</p>
+                        <span class="memory-date">Building Our Story</span>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 4 -->
+            <div class="timeline-item right" data-memory="4">
+                <div class="timeline-content">
+                    <div class="memory-photo">
+                        <div class="photo-frame">
+                            <div class="photo-placeholder">
+                                <div class="memory-icon">💖</div>
+                                <p>Unforgettable Connection</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="memory-text">
+
+                        <p>I don't know if you remember me or not, but I promise—I won't ever forget you.</p>
+                        <span class="memory-date">Soul Recognition</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 5 -->
+            <div class="timeline-item left" data-memory="5">
+                <div class="timeline-content">
+                    <div class="memory-photo">
+                        <div class="photo-frame">
+                            <div class="photo-placeholder">
+                                <div class="memory-icon">✨</div>
+                                <p>Today & Forever</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="memory-text">
+                        <h3>This Very Moment</h3>
+                        <p>Right now, as you read this, you're creating another beautiful memory in my heart. Every day with you is a gift I cherish deeply.</p>
+                        <span class="memory-date">Present & Future</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Love letters floating -->
+        <div class="love-letters">
+            <div class="letter letter-1" onclick="openLetter(1)">💌</div>
+            <div class="letter letter-2" onclick="openLetter(2)">💌</div>
+            <div class="letter letter-3" onclick="openLetter(3)">💌</div>
+        </div>
+
+        <!-- Continue button -->
+        <div class="continue-section">
+            <button class="continue-btn" onclick="goToPage('surprise-box.html')">
+                Continue to Surprise Box 🎁✨
+            </button>
+        </div>
+    </div>
+
+    <!-- Letter Modal -->
+    <div id="letterModal" class="modal">
+        <div class="modal-content letter-content">
+            <span class="close" onclick="closeLetter()">&times;</span>
+            <div id="letterText" class="letter-text"></div>
+        </div>
+    </div>
+
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/memory-lane.js"></script>
+</body>
+</html>

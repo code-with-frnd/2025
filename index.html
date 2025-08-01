@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Journey Begins... 🌟</title>
+    <link rel="stylesheet" href="assets/css/welcome.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Magical particles background -->
+    <div class="magic-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Floating hearts -->
+    <div class="floating-hearts">
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💘</div>
+        <div class="heart">💝</div>
+    </div>
+
+    <div class="container">
+        <!-- Welcome header -->
+        <div class="welcome-header">
+            <h1 class="magic-title">
+                <span class="letter">W</span><span class="letter">e</span><span class="letter">l</span><span class="letter">c</span><span class="letter">o</span><span class="letter">m</span><span class="letter">e</span>
+            </h1>
+            <p class="subtitle">to a beautiful birthday celebration made just for you...</p>
+        </div>
+
+        <!-- Central crystal ball -->
+        <div class="crystal-ball-container">
+            <div class="crystal-ball" onclick="startJourney()">
+                <div class="crystal-shine"></div>
+                <div class="crystal-inner">
+                    <div class="birthday-preview">
+                        <div class="mini-cake">🎂</div>
+                        <div class="mini-text">Click to Begin</div>
+                    </div>
+                </div>
+            </div>
+            <div class="crystal-glow"></div>
+        </div>
+
+        <!-- Journey description -->
+        <div class="journey-description">
+            <p class="description-text">
+                I've prepared something very special for you...<br>
+                A beautiful journey through different worlds of celebration.<br>
+                Each page holds special wishes and surprises for you.
+            </p>
+        </div>
+
+        <!-- Navigation preview cards -->
+        <div class="preview-cards">
+            <div class="preview-card" onclick="goToPage('pages/welcome.html')">
+                <div class="card-icon">🎂</div>
+                <h3>Birthday Party</h3>
+                <p>The main celebration awaits!</p>
+            </div>
+            
+            <div class="preview-card" onclick="goToPage('pages/memory-lane.html')">
+                <div class="card-icon">📸</div>
+                <h3>Sweet Memories</h3>
+                <p>Our beautiful moments together</p>
+            </div>
+            
+            <div class="preview-card" onclick="goToPage('pages/surprise-box.html')">
+                <div class="card-icon">🎁</div>
+                <h3>Surprise Box</h3>
+                <p>Special gifts just for you</p>
+            </div>
+            
+            <div class="preview-card" onclick="goToPage('pages/finale.html')">
+                <div class="card-icon">✨</div>
+                <h3>Grand Finale</h3>
+                <p>The most magical ending</p>
+            </div>
+        </div>
+
+        <!-- Start button -->
+        <div class="start-section">
+            <button class="start-button" onclick="startJourney()">
+                <span class="button-text">✨ Begin Your Magical Journey ✨</span>
+                <div class="button-sparkles">
+                    <span class="sparkle">⭐</span>
+                    <span class="sparkle">🌟</span>
+                    <span class="sparkle">💫</span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal for journey start -->
+    <div id="journeyModal" class="modal">
+        <div class="modal-content">
+            <h2>🌟 Your Magical Journey Awaits! 🌟</h2>
+            <p>Are you ready to experience the most amazing birthday celebration ever created?</p>
+            <div class="modal-buttons">
+                <button onclick="goToPage('pages/welcome.html')" class="modal-btn primary">Yes, Let's Party! 🎉</button>
+                <button onclick="closeModal()" class="modal-btn secondary">Let me explore first 💕</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/navigation.js"></script>
+    <script src="assets/js/welcome.js"></script>
+</body>
+</html>

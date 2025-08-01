@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 Surprise Box - Birthday Magic! 🎁</title>
+    <link rel="stylesheet" href="../assets/css/surprise-box.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navigation">
+        <button onclick="goToPage('welcome.html')" class="nav-btn">🎂 Birthday</button>
+        <button onclick="goToPage('memory-lane.html')" class="nav-btn">📸 Memories</button>
+    </nav>
+
+    <!-- Floating gift boxes -->
+    <div class="gifts-container">
+        <div class="floating-gift gift-1">🎁</div>
+        <div class="floating-gift gift-2">🎀</div>
+        <div class="floating-gift gift-3">🎁</div>
+        <div class="floating-gift gift-4">🎀</div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1 class="page-title">Surprise Box</h1>
+            <p class="page-subtitle">Every gift here represents something special I want to give you</p>
+        </header>
+
+        <!-- Gift boxes grid -->
+        <div class="gifts-grid">
+            <!-- Virtual gifts -->
+            <div class="gift-box magical-gift" onclick="openGift('photo-album')" data-gift="memories">
+                <div class="gift-wrapper">
+                    <div class="gift-sparkles">
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">💫</span>
+                        <span class="sparkle">⭐</span>
+                    </div>
+                    <div class="gift-ribbon horizontal"></div>
+                    <div class="gift-ribbon vertical"></div>
+                    <div class="gift-bow">🎀</div>
+                    <div class="gift-content">
+                        <div class="gift-icon-container">
+                            <div class="gift-icon">📸</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Photo Album</h3>
+                        <p>Our memories captured forever</p>
+                        <div class="hover-hint">Click to open! 📷</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gift-box magical-gift" onclick="openGift('promises')" data-gift="promises">
+                <div class="gift-wrapper">
+                    <div class="gift-sparkles">
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">💫</span>
+                        <span class="sparkle">⭐</span>
+                    </div>
+                    <div class="gift-ribbon horizontal"></div>
+                    <div class="gift-ribbon vertical"></div>
+                    <div class="gift-bow">🎀</div>
+                    <div class="gift-content">
+                        <div class="gift-icon-container">
+                            <div class="gift-icon">🤝</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>My Promises</h3>
+                        <p>Commitments from my soul</p>
+                        <div class="hover-hint">Click to open! 🌟</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gift-box magical-gift" onclick="openGift('dreams')" data-gift="dreams">
+                <div class="gift-wrapper">
+                    <div class="gift-sparkles">
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">💫</span>
+                        <span class="sparkle">⭐</span>
+                    </div>
+                    <div class="gift-ribbon horizontal"></div>
+                    <div class="gift-ribbon vertical"></div>
+                    <div class="gift-bow">🎀</div>
+                    <div class="gift-content">
+                        <div class="gift-icon-container">
+                            <div class="gift-icon">🌟</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Shared Dreams</h3>
+                        <p>Our future together</p>
+                        <div class="hover-hint">Click to open! ✨</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gift-box magical-gift" onclick="openGift('smile')" data-gift="smile">
+                <div class="gift-wrapper">
+                    <div class="gift-sparkles">
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">💫</span>
+                        <span class="sparkle">⭐</span>
+                    </div>
+                    <div class="gift-ribbon horizontal"></div>
+                    <div class="gift-ribbon vertical"></div>
+                    <div class="gift-bow">🎀</div>
+                    <div class="gift-content">
+                        <div class="gift-icon-container">
+                            <div class="gift-icon">😊</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Make You Smile</h3>
+                        <p>Making your day the best ever</p>
+                        <div class="hover-hint">Click to smile! 😊</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special surprise box -->
+        <div class="special-surprise">
+            <h2 class="surprise-title">🎁 The Ultimate Surprise 🎁</h2>
+            <div class="mystery-box" onclick="openMysteryBox()">
+                    <!-- <div class="mystery-content">
+                        <div class="question-mark">?</div>
+                        <p>Click to reveal the most special gift of all...</p>
+                    </div> -->
+                <div class="mystery-glow"></div>
+            </div>
+        </div>
+
+        <!-- Continue button -->
+        <div class="continue-section">
+            <button class="continue-btn" onclick="goToPage('finale.html')">
+                Continue to Grand Finale ✨🎆
+            </button>
+        </div>
+    </div>
+
+    <!-- Gift Modal -->
+    <div id="giftModal" class="modal">
+        <div class="modal-content gift-modal-content">
+            <span class="close" onclick="closeGift()">&times;</span>
+            <div id="giftContent" class="gift-display"></div>
+        </div>
+    </div>
+
+    <!-- Mystery Box Modal -->
+    <div id="mysteryModal" class="modal">
+        <div class="modal-content mystery-modal-content">
+            <span class="close" onclick="closeMysteryBox()">&times;</span>
+            <div class="mystery-reveal">
+                <h2>🎊 The Ultimate Birthday Gift 🎊</h2>
+                <div class="ultimate-gift">
+                    <div class="gift-animation">💖</div>
+                    <h3>My Complete Heart</h3>
+                    <p class="ultimate-message">
+                        The most precious gift I can give you is not something that can be wrapped or bought. 
+                        It's my heart, my love, my commitment, and my promise to be there for you always. 
+                        You have ALL of me - my thoughts, my dreams, my future, and my endless love.
+                        <br><br>
+                        Happy Birthday, my beautiful angel! 🌟
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue to finale -->
+        <div class="continue-section" style="text-align: center; padding: 30px; margin-top: 40px;">
+            <button onclick="goToPage('finale.html')" style="background: linear-gradient(45deg, #ffd700, #ffa500); color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; font-weight: bold; font-size: 1.2em; box-shadow: 0 4px 15px rgba(255,215,0,0.3);">
+                ✨ Experience the Grand Finale 🎆
+            </button>
+        </div>
+    </div>
+
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/surprise-box.js"></script>
+</body>
+</html>

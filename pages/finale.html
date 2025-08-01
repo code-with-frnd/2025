@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎆 Grand Finale - Birthday Magic! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600;700&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/finale.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" onclick="goToPage('../index.html')">🏠 Welcome Portal</button>
+        <button class="nav-btn" onclick="goToPage('welcome.html')">🎂 Birthday Party</button>
+        <button class="nav-btn" onclick="goToPage('memory-lane.html')">📸 Sweet Memories</button>
+        <!-- <button class="nav-btn" onclick="goToPage('gallery.html')">🖼️ Photo Gallery</button>
+        <button class="nav-btn" onclick="goToPage('wishes.html')">⭐ Birthday Wishes</button> -->
+        <button class="nav-btn" onclick="goToPage('surprise-box.html')">🎁 Surprise Box</button>
+    </div>
+
+    <!-- Fireworks Background -->
+    <div class="fireworks-background">
+        <div class="firework-burst" style="--delay: 0s; --x: 20%; --y: 30%;"></div>
+        <div class="firework-burst" style="--delay: 1s; --x: 80%; --y: 20%;"></div>
+        <div class="firework-burst" style="--delay: 2s; --x: 50%; --y: 60%;"></div>
+        <div class="firework-burst" style="--delay: 3s; --x: 70%; --y: 40%;"></div>
+        <div class="firework-burst" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+    </div>
+
+    <!-- Confetti Rain -->
+    <div class="confetti-container"></div>
+
+    <!-- Golden Particles -->
+    <div class="golden-particles"></div>
+
+    <div class="container">
+        <!-- Main Title Section -->
+        <div class="finale-header">
+            <div class="crown-animation">
+                <span class="crown">👑</span>
+            </div>
+            <h1 class="finale-title">
+                <span class="word-animate" style="--delay: 0.5s;">🎆</span>
+                <span class="word-animate" style="--delay: 1s;">GRAND</span>
+                <span class="word-animate" style="--delay: 1.5s;">FINALE</span>
+                <span class="word-animate" style="--delay: 2s;">🎆</span>
+            </h1>
+            <p class="finale-subtitle">The Perfect End to Your Perfect Day! ✨</p>
+        </div>
+
+        <!-- Final Message Section -->
+        <div class="final-message-section">
+            <div class="message-card magical-border">
+                <div class="card-glow"></div>
+                <h2 class="final-message-title">💖 A Final Message From My Heart 💖</h2>
+            
+
+                <div class="birthday-wish-final">
+                    <h3 class="wish-title">🎂 My Ultimate Birthday Wish For You 🎂</h3>
+                    <p class="ultimate-wish">
+                        May your life be filled with endless laughter, boundless joy, and infinite love. 
+                        May every dream you dream come true, and may every step you take lead you to 
+                        even more beautiful moments. You deserve all the happiness in the world because 
+                        you bring so much happiness to everyone around you!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Birthday Cake -->
+        <div class="interactive-cake-section">
+            <div class="cake-container">
+                <h3 class="cake-title">🎂 Make a Wish and Blow the Candles! 🎂</h3>
+                <div class="birthday-cake-finale" id="finaleCake">
+                    <svg width="300" height="280" viewBox="0 0 300 280">
+                        <!-- Cake Base -->
+                        <ellipse cx="150" cy="250" rx="100" ry="20" fill="#8B4513"/>
+                        <rect x="50" y="180" width="200" height="70" fill="#DEB887"/>
+                        <ellipse cx="150" cy="180" rx="100" ry="20" fill="#F4A460"/>
+                        
+                        <!-- Second Layer -->
+                        <ellipse cx="150" cy="200" rx="75" ry="15" fill="#654321"/>
+                        <rect x="75" y="130" width="150" height="70" fill="#CD853F"/>
+                        <ellipse cx="150" cy="130" rx="75" ry="15" fill="#DEB887"/>
+                        
+                        <!-- Top Layer -->
+                        <ellipse cx="150" cy="150" rx="50" ry="12" fill="#8B4513"/>
+                        <rect x="100" y="90" width="100" height="60" fill="#F4A460"/>
+                        <ellipse cx="150" cy="90" rx="50" ry="12" fill="#FFE4B5"/>
+                        
+                        <!-- Decorative Roses -->
+                        <circle cx="120" cy="160" r="8" fill="#FF69B4"/>
+                        <circle cx="180" cy="160" r="8" fill="#FF1493"/>
+                        <circle cx="110" cy="110" r="6" fill="#FFB6C1"/>
+                        <circle cx="190" cy="110" r="6" fill="#FF69B4"/>
+                        
+                        <!-- Candles -->
+                        <rect x="120" y="50" width="6" height="40" fill="#FFD700"/>
+                        <rect x="140" y="45" width="6" height="45" fill="#FFD700"/>
+                        <rect x="160" y="50" width="6" height="40" fill="#FFD700"/>
+                        <rect x="180" y="45" width="6" height="45" fill="#FFD700"/>
+                        
+                        <!-- Flames -->
+                        <ellipse class="candle-flame" cx="123" cy="40" rx="4" ry="10" fill="#FF4500" data-candle="1"/>
+                        <ellipse class="candle-flame" cx="143" cy="35" rx="4" ry="10" fill="#FF6347" data-candle="2"/>
+                        <ellipse class="candle-flame" cx="163" cy="40" rx="4" ry="10" fill="#FF4500" data-candle="3"/>
+                        <ellipse class="candle-flame" cx="183" cy="35" rx="4" ry="10" fill="#FF6347" data-candle="4"/>
+                    </svg>
+                </div>
+                <div class="cake-instructions">
+                    <p>Click on each candle flame to blow it out! 🕯️</p>
+                    <div id="wishMessage" class="wish-message hidden">
+                        <h4>🌟 Your Wish Has Been Sent to the Universe! 🌟</h4>
+                        <p>May all your dreams come true! ✨</p>
+                    </div>
+                </div>
+                
+                <!-- Blow Candles Button -->
+                <div class="blow-candles-section">
+                    <button class="blow-candles-btn" onclick="blowAllCandles()">
+                        💨 Blow Out All Candles 🕯️
+                    </button>
+                    <p class="blow-instruction">Or click this button to make a wish and blow them all out at once!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restart Journey Button -->
+        <div class="restart-section">
+            <button class="restart-btn" onclick="restartJourney()">
+                🎪 Start the Magical Journey Again 🎪
+            </button>
+            <p class="restart-note">Want to experience the magic once more? Let's go! 🚀</p>
+        </div>
+
+        <!-- Final Thank You -->
+        <div class="thank-you-section">
+            <div class="thank-you-card">
+                <h2 class="thank-you-title">🙏 Thank You for Being Amazing! 🙏</h2>
+                <p class="thank-you-message">
+                    Thank you for being the incredible person you are. Thank you for bringing joy, 
+                    laughter, and love into this world. And most importantly, thank you for being YOU! 
+                    The world is a better place because you're in it! 🌍💖
+                </p>
+                <div class="final-emoji-celebration">
+                    <span class="celebrate-emoji">🎉</span>
+                    <span class="celebrate-emoji">🎂</span>
+                    <span class="celebrate-emoji">🎁</span>
+                    <span class="celebrate-emoji">🌟</span>
+                    <span class="celebrate-emoji">💖</span>
+                    <span class="celebrate-emoji">✨</span>
+                    <span class="celebrate-emoji">🎈</span>
+                    <span class="celebrate-emoji">🌹</span>
+                    <span class="celebrate-emoji">👑</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/finale.js"></script>
+</body>
+</html>

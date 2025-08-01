@@ -1,0 +1,772 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Navigation */
+.navigation {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.nav-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    background: rgba(255, 255, 255, 1);
+}
+
+/* Fireworks Background */
+.fireworks-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.firework-burst {
+    position: absolute;
+    width: 0;
+    height: 0;
+    left: var(--x);
+    top: var(--y);
+    animation: fireworkBurst 3s infinite;
+    animation-delay: var(--delay);
+}
+
+.firework-burst::before,
+.firework-burst::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, #FFD700, #FF69B4, #00BFFF);
+    border-radius: 50%;
+    animation: fireworkParticle 3s infinite;
+    animation-delay: var(--delay);
+}
+
+.firework-burst::before {
+    transform: translate(-50px, -50px);
+}
+
+.firework-burst::after {
+    transform: translate(50px, 50px);
+}
+
+/* Confetti */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Golden Particles */
+.golden-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+    margin-top: 100px;
+}
+
+/* Header Section */
+.finale-header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: grandEntrance 2s ease-out;
+}
+
+.crown-animation {
+    margin-bottom: 20px;
+}
+
+.crown {
+    font-size: 4rem;
+    display: inline-block;
+    animation: crownFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #FFD700);
+}
+
+.finale-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5rem;
+    font-weight: 700;
+    color: #FFD700;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.5), 0 0 30px #FFD700;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.word-animate {
+    display: inline-block;
+    animation: wordDrop 1s ease-out forwards;
+    animation-delay: var(--delay);
+    opacity: 0;
+    transform: translateY(-100px);
+}
+
+.finale-subtitle {
+    font-size: 1.6rem;
+    color: #FFF;
+    font-weight: 300;
+    animation: fadeInUp 2s ease-out 2.5s both;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Celebration Section */
+.celebration-section {
+    margin: 60px 0;
+    animation: slideInFromLeft 1.5s ease-out 1s both;
+}
+
+.celebration-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.celebration-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #8B0000;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.journey-recap {
+    display: grid;
+    gap: 20px;
+}
+
+.recap-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f6f9fc, #e9f4ff);
+    border-radius: 15px;
+    border-left: 5px solid #4CAF50;
+    animation: recapSlide 0.8s ease-out;
+    animation-delay: calc(var(--item-index, 0) * 0.2s);
+    animation-fill-mode: both;
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+.recap-icon {
+    font-size: 2rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.recap-item p {
+    font-size: 1.1rem;
+    color: #333;
+    margin: 0;
+}
+
+/* Final Message Section */
+.final-message-section {
+    margin: 80px 0;
+    animation: slideInFromRight 1.5s ease-out 1.5s both;
+}
+
+.message-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+.magical-border {
+    border: 3px solid transparent;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) padding-box,
+                linear-gradient(135deg, #FFD700, #FF69B4, #00BFFF, #32CD32) border-box;
+}
+
+.card-glow {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(45deg, #FFD700, #FF69B4, #00BFFF, #32CD32, #FFD700);
+    background-size: 200% 200%;
+    animation: borderGlow 3s ease-in-out infinite;
+    border-radius: 25px;
+    z-index: -1;
+}
+
+.final-message-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #8B0000;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.final-poem {
+    margin-bottom: 40px;
+}
+
+/* Precious Words Styling */
+.precious-words {
+    margin-bottom: 40px;
+}
+
+.precious-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: #FFD700;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: sparkleGlow 3s ease-in-out infinite;
+}
+
+.word-collection {
+    display: grid;
+    gap: 25px;
+}
+
+.precious-word-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.9));
+    border-left: 5px solid #FF69B4;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.precious-word-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.precious-word-item.special-word {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-left: 5px solid #8B0000;
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+}
+
+.word-icon {
+    font-size: 2.5rem;
+    animation: floatIcon 3s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+.word-content h4 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #8B0000;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.special-word .word-content h4 {
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.word-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+    font-weight: 400;
+}
+
+.special-word .word-content p {
+    color: #fff;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+@keyframes sparkleGlow {
+    0%, 100% { 
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px #FFD700; 
+    }
+    50% { 
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px #FFD700, 0 0 30px #FFA500; 
+    }
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.poem-verse {
+    margin-bottom: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-left: 5px solid #FFD700;
+}
+
+.special-verse {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #8B0000;
+    border-left: 5px solid #8B0000;
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+}
+
+.verse-line {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    color: #333;
+    animation: typeWriter 4s ease-in-out;
+}
+
+.special-verse .verse-line {
+    color: #8B0000;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.birthday-wish-final {
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 30px 0;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(255, 105, 180, 0.3);
+}
+
+.wish-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #8B0000;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.ultimate-wish {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #fff;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.signature-section {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.signature-line {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.hindi-signature .signature-text {
+    font-family: 'Noto Sans Devanagari', 'Great Vibes', cursive;
+    font-size: 1.6rem;
+    color: #FF6600;
+}
+
+.english-signature .signature-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #8A2BE2;
+}
+
+.signature-translation {
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* Interactive Cake Section */
+.interactive-cake-section {
+    margin: 80px 0;
+    text-align: center;
+    animation: slideInFromBottom 1.5s ease-out 2s both;
+}
+
+.cake-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    display: inline-block;
+}
+
+.cake-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #8B0000;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.birthday-cake-finale {
+    margin: 30px 0;
+    animation: cakeFloat 3s ease-in-out infinite;
+}
+
+.candle-flame {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: flameFlicker 1s ease-in-out infinite alternate;
+}
+
+.candle-flame:hover {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+.candle-flame.blown-out {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.cake-instructions {
+    margin-top: 20px;
+}
+
+.cake-instructions p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.wish-message {
+    background: linear-gradient(135deg, #32CD32, #90EE90);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    animation: wishAppear 1s ease-out;
+}
+
+.wish-message.hidden {
+    display: none;
+}
+
+.wish-message h4 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #006400;
+    margin-bottom: 10px;
+}
+
+.wish-message p {
+    color: #006400;
+    font-weight: 600;
+}
+
+/* Blow Candles Button Section */
+.blow-candles-section {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.blow-candles-btn {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.blow-candles-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(255, 107, 107, 0.6);
+    background: linear-gradient(135deg, #FF5252, #FF7043);
+}
+
+.blow-candles-btn:active {
+    transform: translateY(-1px) scale(1.02);
+    animation: blowEffect 0.6s ease-out;
+}
+
+.blow-instruction {
+    font-size: 1rem;
+    color: #888;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+@keyframes blowEffect {
+    0% { 
+        background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+        box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+    }
+    50% { 
+        background: linear-gradient(135deg, #87CEEB, #B0E0E6);
+        box-shadow: 0 12px 30px rgba(135, 206, 235, 0.6);
+        transform: translateY(-5px) scale(1.1);
+    }
+    100% { 
+        background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+        box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+    }
+}
+
+/* Restart Section */
+.restart-section {
+    text-align: center;
+    margin: 80px 0;
+    animation: fadeInUp 1.5s ease-out 2.5s both;
+}
+
+.restart-btn {
+    background: linear-gradient(45deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4);
+    background-size: 300% 300%;
+    animation: gradientShift 3s ease infinite;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.restart-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.restart-note {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    color: #FFF;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Thank You Section */
+.thank-you-section {
+    margin: 80px 0 40px 0;
+    animation: fadeInUp 1.5s ease-out 3s both;
+}
+
+.thank-you-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    border: 3px solid #FFD700;
+}
+
+.thank-you-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #8B0000;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.thank-you-message {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.final-emoji-celebration {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.celebrate-emoji {
+    font-size: 2.5rem;
+    animation: emojiDance 2s ease-in-out infinite;
+    animation-delay: calc(var(--emoji-index, 0) * 0.2s);
+}
+
+/* Animations */
+@keyframes grandEntrance {
+    0% { opacity: 0; transform: scale(0.5) translateY(-100px); }
+    50% { transform: scale(1.1) translateY(-20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes crownFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+@keyframes wordDrop {
+    0% { opacity: 0; transform: translateY(-100px) rotate(-10deg); }
+    50% { transform: translateY(10px) rotate(5deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes slideInFromLeft {
+    0% { opacity: 0; transform: translateX(-100px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInFromRight {
+    0% { opacity: 0; transform: translateX(100px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInFromBottom {
+    0% { opacity: 0; transform: translateY(100px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes recapSlide {
+    0% { opacity: 0; transform: translateX(-50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes borderGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes typeWriter {
+    0% { width: 0; opacity: 0; }
+    50% { opacity: 1; }
+    100% { width: 100%; opacity: 1; }
+}
+
+@keyframes cakeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes flameFlicker {
+    0% { transform: scale(1) rotate(-1deg); }
+    100% { transform: scale(1.1) rotate(1deg); }
+}
+
+@keyframes wishAppear {
+    0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes emojiDance {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.2) rotate(-5deg); }
+    75% { transform: scale(1.1) rotate(5deg); }
+}
+
+@keyframes fireworkBurst {
+    0% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes fireworkParticle {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--random-x, 100px), var(--random-y, 100px)) scale(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .finale-title { font-size: 3.5rem; flex-direction: column; gap: 10px; }
+    .finale-subtitle { font-size: 1.3rem; }
+    .celebration-card, .message-card, .cake-container, .thank-you-card { 
+        padding: 30px 20px; margin: 0 10px; 
+    }
+    .final-message-title { font-size: 2.5rem; }
+    .celebration-title { font-size: 2.2rem; }
+    .cake-title { font-size: 2rem; }
+    .thank-you-title { font-size: 2.5rem; }
+    .navigation { justify-content: center; }
+    .nav-btn { font-size: 0.9rem; padding: 10px 15px; }
+    .final-emoji-celebration { gap: 10px; }
+    .celebrate-emoji { font-size: 2rem; }
+}
+
+@media (max-width: 480px) {
+    .container { padding: 10px; margin-top: 120px; }
+    .finale-title { font-size: 2.8rem; }
+    .verse-line { font-size: 1.2rem; }
+    .birthday-cake-finale svg { width: 250px; height: 200px; }
+}
